@@ -11,8 +11,10 @@ requests
 tqdm
 datasets
 
-# Visualization & Metrics (for t-SNE and Plots)
+# Visualization & Metrics (for t-SNE, plots, and supplementary figures)
 matplotlib
 seaborn
 scikit-learn
 pandas
+scipy
+Pillow
