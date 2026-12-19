@@ -155,6 +155,19 @@ The threshold is fixed by the units of the ratio, not fitted to the benchmark. A
 
 This is an endpoint diagnostic. The paper does not claim that it selects a LoRA rank, ranks adapter architectures, or proves that every intermediate adaptation method will inherit the same behaviour.
 
+## Representation movement and pretraining dynamics
+
+The paired diagnostics connect encoder-update behaviour to the observed transfer gap.
+
+![Early encoder-gradient variance and feature drift plotted against the Fine-Tuning minus PeL-Frozen test-accuracy gap](pel-experiment/docs/figures/bridge_gv_fd.png)
+
+The left panel relates early encoder-gradient variance (GV) to the test-accuracy gap; the right panel relates feature drift (FD) to the same gap. Point colour denotes modality and marker shape denotes label budget. These are descriptive associations across the dataset-budget comparisons, not causal effects.
+
+The encoder pretraining histories are shown below.
+
+![Audio, text, and vision encoder pretraining loss curves](pel-experiment/docs/figures/pretraining_curves.png)
+
+These curves show the logged pretraining loss by epoch. Each modality uses its own vertical scale, so absolute loss values should not be compared across panels.
 ## Benchmark
 
 The benchmark contains two datasets in each of three modalities.
