@@ -18,7 +18,11 @@
 </p>
 
 <p align="center">
-  <img src="pel-experiment/docs/figures/transfer_learning_mechanism.svg" alt="Minimal schematic of a shared pretrained encoder branching into frozen transfer and full fine-tuning, with conceptual feature-space sketches" width="100%"/>
+  <img src="pel-experiment/docs/figures/transfer_learning_mechanism.gif" alt="Subtle looping animation of the shared pretrained encoder branching into frozen transfer and full fine-tuning, with gentle layer movement and flowing connector lines" width="100%"/>
+</p>
+
+<p align="center">
+  <sub><a href="pel-experiment/docs/figures/transfer_learning_mechanism.svg">View the static SVG version</a></sub>
 </p>
 
 ---
@@ -354,6 +358,8 @@ The supplementary script produces:
 - paired Fine-Tuning minus Frozen accuracy gaps across all three label budgets;
 - an alignment-gain versus paired-uncertainty diagnostic plot;
 - three static plots from the controlled Gaussian simulation: the observed risk gap, the bias–variance terms, and the endpoint-winner map.
+
+The README's looping encoder illustration is built separately with `python scripts/build_flow_gif.py`. It renders the maintained SVG with Microsoft Edge or Google Chrome, then assembles a small looping GIF with Pillow. The motion is intentionally restrained: a slow dash drift along the two transfer paths and a subtle movement in the encoder stack. The static SVG remains available for documents that do not support animated images.
 
 ## Outputs
 
