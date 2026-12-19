@@ -3,8 +3,6 @@ import os
 import random
 import requests
 import shutil
-import json
-import urllib.request
 import zipfile
 from collections import Counter
 from dataclasses import dataclass
@@ -59,28 +57,6 @@ def _download_file(url, path):
         import tarfile
         with tarfile.open(path, "r:gz") as tar:
             tar.extractall(path=os.path.dirname(path))
-
-
-def patch_torchaudio_soundfile():
-    """Use soundfile for local Windows compatibility when torchaudio backends fail."""
-    try:
-        import soundfile as sf
-    except ImportError:
-        return
-
-    def soundfile_load(filepath, **kwargs):
-        data, sample_rate = sf.read(filepath)
-        tensor = torch.as_tensor(data).float()
-        if tensor.ndim == 1:
-            tensor = tensor.unsqueeze(0)
-        else:
-            tensor = tensor.t()
-        return tensor, sample_rate
-
-    torchaudio.load = soundfile_load
-
-
-patch_torchaudio_soundfile()
 
 
 @dataclass
@@ -207,6 +183,33 @@ SPEECHCOMMANDS_LABELS = sorted(
 )
 
 
+def _load_audio(path):
+    """Load a WAV as channel-first float32 without requiring a TorchAudio backend."""
+    try:
+        import soundfile as sf
+
+        audio, sample_rate = sf.read(path, dtype="float32", always_2d=True)
+    except ImportError:
+        try:
+            import numpy as np
+            from scipy.io import wavfile
+
+            sample_rate, audio = wavfile.read(path)
+            if audio.ndim == 1:
+                audio = audio[:, None]
+            if np.issubdtype(audio.dtype, np.integer):
+                info = np.iinfo(audio.dtype)
+                scale = float(max(abs(info.min), info.max))
+                audio = audio.astype(np.float32) / scale
+            else:
+                audio = audio.astype(np.float32, copy=False)
+        except ImportError:
+            return torchaudio.load(path)
+
+    waveform = torch.from_numpy(audio.T.copy()).float()
+    return waveform, int(sample_rate)
+
+
 def _standardize_waveform(waveform, sample_rate, target_rate=AUDIO_SAMPLE_RATE, target_len=None):
     if waveform.dim() == 1:
         waveform = waveform.unsqueeze(0)
@@ -253,7 +256,11 @@ class SpeechCommandsDataset(Dataset):
         return len(self.dataset)
 
     def __getitem__(self, idx):
-        waveform, sample_rate, label, _, _ = self.dataset[idx]
+        # Read the stored path directly so Windows installations do not depend
+        # on TorchAudio having a registered WAV backend.
+        path = self.dataset._walker[idx]
+        waveform, sample_rate = _load_audio(path)
+        label = os.path.basename(os.path.dirname(path))
         waveform = _standardize_waveform(waveform, sample_rate, target_len=self.target_len)
         return waveform, self.label_to_idx[label]
 
@@ -269,73 +276,6 @@ def _repair_speechcommands_if_partial():
             return
     _remove_path(os.path.join(AUDIO_ROOT, "SpeechCommands"))
     _remove_path(os.path.join(AUDIO_ROOT, "speech_commands_v0.02.tar.gz"))
-
-
-class ESC50Dataset(Dataset):
-    URL = "https://github.com/karolpiczak/ESC-50/archive/refs/heads/master.zip"
-
-    def __init__(self, split="train"):
-        self.root = os.path.join(AUDIO_ROOT, "esc50")
-        self.extract_dir = os.path.join(self.root, "ESC-50-master")
-        self.archive_path = os.path.join(self.root, "esc50-master.zip")
-        self._ensure_data()
-
-        meta_path = os.path.join(self.extract_dir, "meta", "esc50.csv")
-        rows = []
-        with open(meta_path, newline="", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                fold = int(row["fold"])
-                is_test = fold == 5
-                if (split == "test" and is_test) or (split == "train" and not is_test):
-                    rows.append(row)
-
-        self.items = rows
-        self.labels = [int(row["target"]) for row in rows]
-
-    def _ensure_data(self):
-        meta_path = os.path.join(self.extract_dir, "meta", "esc50.csv")
-        audio_dir = os.path.join(self.extract_dir, "audio")
-        if os.path.exists(meta_path) and os.path.isdir(audio_dir) and os.listdir(audio_dir):
-            return
-        if os.path.exists(self.extract_dir):
-            raise FileNotFoundError(
-                "ESC-50 is partially present at "
-                f"{self.extract_dir}. Expected meta/esc50.csv and audio/*.wav."
-            )
-        os.makedirs(self.root, exist_ok=True)
-        _download_file(self.URL, self.archive_path)
-        with zipfile.ZipFile(self.archive_path, "r") as zf:
-            zf.extractall(self.root)
-        if not os.path.exists(meta_path) or not os.path.isdir(audio_dir) or not os.listdir(audio_dir):
-            raise FileNotFoundError(
-                "ESC-50 download/extract completed but the dataset is incomplete. "
-                f"Expected files under {self.extract_dir}/meta and {self.extract_dir}/audio."
-            )
-
-    def __len__(self):
-        return len(self.items)
-
-    def __getitem__(self, idx):
-        row = self.items[idx]
-        path = os.path.join(self.extract_dir, "audio", row["filename"])
-        waveform, sample_rate = torchaudio.load(path)
-        waveform = _standardize_waveform(waveform, sample_rate, target_len=None)
-        return waveform, int(row["target"])
-
-
-def _repair_esc50_if_partial():
-    root = os.path.join(AUDIO_ROOT, "esc50")
-    extract_dir = os.path.join(root, "ESC-50-master")
-    meta_path = os.path.join(extract_dir, "meta", "esc50.csv")
-    audio_dir = os.path.join(extract_dir, "audio")
-    if os.path.exists(meta_path) and os.path.isdir(audio_dir) and os.listdir(audio_dir):
-        return
-    if os.path.exists(extract_dir):
-        _remove_path(extract_dir)
-    archive_path = os.path.join(root, "esc50-master.zip")
-    if os.path.exists(archive_path) and not zipfile.is_zipfile(archive_path):
-        _remove_path(archive_path)
 
 
 class FSDKaggle2018Dataset(Dataset):
@@ -459,7 +399,7 @@ class FSDKaggle2018Dataset(Dataset):
 
     def __getitem__(self, idx):
         path, label = self.items[idx]
-        waveform, sample_rate = torchaudio.load(path)
+        waveform, sample_rate = _load_audio(path)
         waveform = _standardize_waveform(waveform, sample_rate, target_len=None)
         return waveform, label
 

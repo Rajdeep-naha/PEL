@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="560" viewBox="0 0 1520 560" role="img" aria-labelledby="title desc">
+<title id="title">One pretrained encoder, two transfer-learning endpoints</title>
+<desc id="desc">Task inputs enter one pretrained encoder and branch into frozen transfer or full fine-tuning. Conceptual feature-space sketches illustrate possible residual mismatch and improved task alignment.</desc>
+<defs>
+  <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="#7c8995"/></marker>
+  <style>
+    .h{font:600 23px Inter,Arial,sans-serif;fill:#233446}
+    .k{font:600 13px Inter,Arial,sans-serif;letter-spacing:1.6px;fill:#778491}
+    .t{font:600 19px Inter,Arial,sans-serif;fill:#26394a}
+    .s{font:15px Inter,Arial,sans-serif;fill:#657586}
+    .tiny{font:13px Inter,Arial,sans-serif;fill:#7b8792}
+    .line{fill:none;stroke:#8996a3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .blue{stroke:#668eae}.amber{stroke:#b88b61}
+  </style>
+</defs>
+<rect width="1520" height="560" rx="18" fill="#fbfaf7"/>
+<path d="M48 90H1472" stroke="#e6e5df" stroke-width="1"/>
+<text x="58" y="55" class="h">One pretrained starting point. Two adaptation choices.</text>
+<text x="60" y="128" class="k">TASK INPUTS</text>
+<rect x="56" y="150" width="218" height="300" rx="14" fill="#fff" stroke="#e1e5e8"/>
+<g transform="translate(82 188)" fill="none" stroke="#7f91a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="0" y="0" width="43" height="35" rx="5"/><path d="M5 28l11-12 8 8 6-7 8 11"/><circle cx="31" cy="9" r="3"/>
+  <path d="M0 79H5L10 65 17 94 24 72 30 84 37 75 43 79"/>
+  <path d="M0 128H42M0 138H34M0 148H39"/>
+</g>
+<g class="s"><text x="146" y="210">Images</text><text x="146" y="268">Waveforms</text><text x="146" y="325">Text sequences</text></g>
+<text x="82" y="400" class="tiny">Six datasets across</text><text x="82" y="420" class="tiny">vision, audio and text</text>
+<path d="M274 300H335" class="line" marker-end="url(#arrow)"/>
+<text x="354" y="128" class="k">SHARED PRETRAINED ENCODER</text>
+<rect x="354" y="150" width="270" height="300" rx="14" fill="#f3f6f8" stroke="#d7e0e6"/>
+<g transform="translate(388 205)">
+  <rect x="0" y="25" width="45" height="132" rx="5" fill="#e4edf2" stroke="#9bb0bf" stroke-width="1.6"/>
+  <rect x="54" y="12" width="45" height="145" rx="5" fill="#e4edf2" stroke="#9bb0bf" stroke-width="1.6"/>
+  <rect x="108" y="0" width="45" height="157" rx="5" fill="#e4edf2" stroke="#9bb0bf" stroke-width="1.6"/>
+  <rect x="162" y="12" width="45" height="145" rx="5" fill="#e4edf2" stroke="#9bb0bf" stroke-width="1.6"/>
+  <g fill="#6f94ae"><circle cx="15" cy="51" r="4"/><circle cx="30" cy="88" r="4"/><circle cx="15" cy="126" r="4"/><circle cx="69" cy="43" r="4"/><circle cx="84" cy="84" r="4"/><circle cx="69" cy="125" r="4"/><circle cx="123" cy="42" r="4"/><circle cx="138" cy="81" r="4"/><circle cx="123" cy="124" r="4"/><circle cx="177" cy="51" r="4"/><circle cx="192" cy="87" r="4"/><circle cx="177" cy="127" r="4"/></g>
+  <g fill="none" stroke="#9bb0bf" stroke-width="1.2"><path d="M15 51L69 43 123 42 177 51M30 88L84 84 138 81 192 87M15 126L69 125 123 124 177 127M15 51L84 84 138 81 177 127M15 126L84 84 123 42 192 87"/></g>
+</g>
+<text x="489" y="400" text-anchor="middle" class="t">Encoder representation</text>
+<text x="489" y="425" text-anchor="middle" class="s">same initial parameters in both tracks</text>
+<path d="M624 300H680C705 300 705 222 738 222H770" class="line" marker-end="url(#arrow)"/>
+<path d="M680 300C705 300 705 397 738 397H770" class="line" marker-end="url(#arrow)"/>
+<rect x="786" y="154" width="270" height="137" rx="13" fill="#f0f5f8" stroke="#c8d9e4"/>
+<path d="M812 204v-8a11 11 0 0 1 22 0v8M808 204h30v27h-30z" fill="none" stroke="#5f87a4" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="858" y="198" class="t">Frozen transfer</text>
+<text x="858" y="226" class="s">Encoder update δ = 0</text>
+<text x="858" y="250" class="s">Fit the task head only</text>
+<path d="M1056 222H1110" class="line blue" marker-end="url(#arrow)"/>
+<rect x="1124" y="154" width="338" height="137" rx="13" fill="#fff" stroke="#e1e5e8"/>
+<text x="1146" y="184" class="k">FEATURE SPACE</text>
+<g fill="#6e9bb8"><circle cx="1190" cy="220" r="5"/><circle cx="1213" cy="207" r="5"/><circle cx="1235" cy="235" r="5"/><circle cx="1263" cy="214" r="5"/><circle cx="1287" cy="240" r="5"/></g>
+<g fill="#c59a72"><circle cx="1220" cy="232" r="5"/><circle cx="1244" cy="211" r="5"/><circle cx="1269" cy="229" r="5"/><circle cx="1295" cy="215" r="5"/><circle cx="1313" cy="242" r="5"/></g>
+<ellipse cx="1251" cy="225" rx="78" ry="33" fill="none" stroke="#9aabb7" stroke-width="1.4" stroke-dasharray="4 5"/>
+<text x="1350" y="218" class="tiny">Mismatch</text><text x="1350" y="237" class="tiny">may remain</text>
+<rect x="786" y="329" width="270" height="137" rx="13" fill="#faf4ed" stroke="#e5d4c2"/>
+<g transform="translate(810 367)" fill="none" stroke="#aa805c" stroke-width="2.2" stroke-linecap="round"><path d="M0 4H29M0 22H29M0 40H29"/><circle cx="10" cy="4" r="5" fill="#faf4ed"/><circle cx="22" cy="22" r="5" fill="#faf4ed"/><circle cx="8" cy="40" r="5" fill="#faf4ed"/></g>
+<text x="858" y="374" class="t">Fine-tuning</text>
+<text x="858" y="402" class="s">Estimate encoder update δ</text>
+<text x="858" y="426" class="s">and fit the task head</text>
+<path d="M1056 397H1110" class="line amber" marker-end="url(#arrow)"/>
+<rect x="1124" y="329" width="338" height="137" rx="13" fill="#fff" stroke="#e1e5e8"/>
+<text x="1146" y="359" class="k">FEATURE SPACE</text>
+<g fill="#6e9bb8"><circle cx="1183" cy="397" r="5"/><circle cx="1206" cy="384" r="5"/><circle cx="1226" cy="412" r="5"/><circle cx="1196" cy="431" r="5"/><circle cx="1244" cy="432" r="5"/></g>
+<g fill="#c59a72"><circle cx="1311" cy="391" r="5"/><circle cx="1336" cy="408" r="5"/><circle cx="1360" cy="388" r="5"/><circle cx="1340" cy="433" r="5"/><circle cx="1372" cy="425" r="5"/></g>
+<ellipse cx="1209" cy="407" rx="43" ry="32" fill="none" stroke="#6e9bb8" stroke-width="1.4" stroke-opacity=".7"/>
+<ellipse cx="1341" cy="409" rx="44" ry="32" fill="none" stroke="#c59a72" stroke-width="1.4" stroke-opacity=".8"/>
+<text x="1390" y="400" class="tiny">Better</text><text x="1390" y="419" class="tiny">alignment</text>
+<text x="58" y="520" class="tiny">Conceptual feature-space sketch. The paper compares frozen and full fine-tuning endpoints; the plotted clusters are illustrative, not benchmark measurements.</text>
+</svg>
