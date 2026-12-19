@@ -26,7 +26,7 @@ The local assumptions in the paper are:
    \[
    \mathbb{E}(\hat\delta_n-\delta^\star)=o(n^{-1/2}),
    \qquad
-   \operatorname{Cov}(\hat\delta_n-\delta^\star)
+   \mathrm{Cov}(\hat\delta_n-\delta^\star)
    =\frac{\Sigma}{n}+o(n^{-1}).
    \]
 4. The second-order Taylor remainder is sufficiently controlled in expectation to be \(o(n^{-1})\).
@@ -72,7 +72,7 @@ For a random vector \(e\) and fixed matrix \(H\),
 \[
 \mathbb{E}[e^\top H e]
 =
-\operatorname{tr}\!\left(H\operatorname{Cov}(e)\right)
+\mathrm{tr}\!\left(H\mathrm{Cov}(e)\right)
 +
 \mathbb{E}[e]^\top H\mathbb{E}[e].
 \]
@@ -84,7 +84,7 @@ The stated mean and covariance assumptions make the mean contribution negligible
 =
 F(\delta^\star)
 +
-\frac{1}{2n}\operatorname{tr}(H\Sigma)
+\frac{1}{2n}\mathrm{tr}(H\Sigma)
 +
 o(n^{-1}).
 \]
@@ -95,7 +95,7 @@ Subtracting the frozen risk \(F(0)\) yields
 \boxed{
 \mathbb{E}\!\left[F(\hat\delta_n)-F(0)\right]
 =
-\frac{1}{2n}\operatorname{tr}(H\Sigma)
+\frac{1}{2n}\mathrm{tr}(H\Sigma)
 -
 \left\{F(0)-F(\delta^\star)\right\}
 +
@@ -110,7 +110,7 @@ This is the paper's local crossover expansion.
 Define
 
 \[
-V=\frac12\operatorname{tr}(H\Sigma),
+V=\frac12\mathrm{tr}(H\Sigma),
 \qquad
 B=F(0)-F(\delta^\star).
 \]
@@ -168,8 +168,8 @@ R(a,\alpha)
 \mathbb{E}\left[(y-a z_\alpha)^2\right].
 \]
 
-Since \(\operatorname{Var}(z_\alpha)=1\) and
-\(\operatorname{Cov}(y,z_\alpha)=\cos\alpha\), the optimal head coefficient is
+Since \(\mathrm{Var}(z_\alpha)=1\) and
+\(\mathrm{Cov}(y,z_\alpha)=\cos\alpha\), the optimal head coefficient is
 
 \[
 a^\star(\alpha)=\cos\alpha.
@@ -198,9 +198,9 @@ For dataset \(D\), label fraction \(f\), and seed \(s\), the paired test-accurac
 \[
 \Delta_{D,f,s}
 =
-\operatorname{Acc}^{\mathrm{FT}}_{D,f,s}
+\mathrm{Acc}^{\mathrm{FT}}_{D,f,s}
 -
-\operatorname{Acc}^{\mathrm{Frozen}}_{D,f,s}.
+\mathrm{Acc}^{\mathrm{Frozen}}_{D,f,s}.
 \]
 
 Positive values favour fine-tuning; negative values favour frozen transfer. The paired 95% confidence-interval half-width \(h_{D,f}\) is computed from the five seed-level paired differences using a Student-t interval with four degrees of freedom.

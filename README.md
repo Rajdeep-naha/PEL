@@ -118,7 +118,7 @@ Under the paper's local smoothness and estimator assumptions, the expected risk 
 $$
 \mathbb{E}\!\left[F(\hat{\delta}_n)-F(0)\right]
 =
-\frac{1}{2n}\operatorname{tr}(H\Sigma)
+\frac{1}{2n}\mathrm{tr}(H\Sigma)
 -
 \left\{F(0)-F(\delta^\star)\right\}
 +
@@ -129,7 +129,7 @@ The two leading terms have a practical interpretation:
 
 | Term | Meaning |
 |---|---|
-| $\frac{1}{2n}\operatorname{tr}(H\Sigma)$ | Finite-sample cost of estimating an encoder update. It decreases with the labelled sample size. |
+| $\frac{1}{2n}\mathrm{tr}(H\Sigma)$ | Finite-sample cost of estimating an encoder update. It decreases with the labelled sample size. |
 | $F(0)-F(\delta^\star)$ | Population cost of leaving the pretrained representation fixed. It measures the representation-bias reduction available from adaptation. |
 
 Fine-tuning is favoured when the potential reduction in representation bias outweighs the finite-sample cost of estimating the update. The repository includes a derivation and the assumptions behind this statement in [Mathematical Notes](pel-experiment/docs/MATHEMATICAL_NOTES.md).
