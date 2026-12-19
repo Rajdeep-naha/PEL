@@ -116,13 +116,7 @@ The frozen endpoint uses $\delta=0$. Fine-tuning estimates an update $\hat{\delt
 Under the paper's local smoothness and estimator assumptions, the expected risk difference has the expansion
 
 $$
-\mathbb{E}\!\left[F(\hat{\delta}_n)-F(0)\right]
-=
-\frac{1}{2n}\mathrm{tr}(H\Sigma)
--
-\left\{F(0)-F(\delta^\star)\right\}
-+
-o(n^{-1}).
+\mathbb{E}\left[F(\hat{\delta}_n)-F(0)\right] = \frac{1}{2n}\mathrm{tr}(H\Sigma) - \left\{F(0)-F(\delta^\star)\right\} + o(n^{-1}).
 $$
 
 The two leading terms have a practical interpretation:
